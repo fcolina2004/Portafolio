@@ -144,10 +144,10 @@
       padding: 0.24rem 0.68rem;
     }
 
-    /* Botones redondos compactos de contacto */
+    /* Botones redondos de contacto un poco más grandes y centrados */
     .social-circle {
-      width: 48px;
-      height: 48px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -167,8 +167,8 @@
     }
 
     .icon-svg {
-      width: 1.35rem;
-      height: 1.35rem;
+      width: 1.55rem;
+      height: 1.55rem;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -180,7 +180,6 @@
       flex-shrink: 0;
     }
 
-    /* WhatsApp */
     .social-whatsapp { color: #25d366; }
     .social-whatsapp:hover,
     .social-whatsapp:focus-visible,
@@ -190,10 +189,7 @@
       color: #ffffff;
     }
 
-    /* LinkedIn: cuadro redondeado azul que encierra el logo "in" */
-    .social-linkedin {
-      color: #0a66c2;
-    }
+    .social-linkedin { color: #0a66c2; }
     .social-linkedin:hover,
     .social-linkedin:focus-visible,
     .social-linkedin:active {
@@ -202,7 +198,6 @@
       color: #ffffff;
     }
 
-    /* GitHub */
     .social-github { color: #181717; }
     .social-github:hover,
     .social-github:focus-visible,
@@ -212,7 +207,6 @@
       color: #ffffff;
     }
 
-    /* Gmail */
     .social-gmail { color: #ea4335; }
     .social-gmail:hover,
     .social-gmail:focus-visible,
@@ -225,7 +219,7 @@
     .project-card {
       border: 1px solid #e9e4f7;
       border-radius: 12px;
-      padding: 0.9rem 1rem;
+      padding: 0.95rem 1rem;
       background-color: #fcfbff;
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
@@ -243,17 +237,16 @@
       transition: color 0.16s ease;
     }
 
-    .title-highlight {
-      color: var(--acento-morado);
-      transition: color 0.16s ease;
-    }
-
     .project-card:hover .project-title {
-      color: #111827;
+      color: var(--acento-morado-oscuro);
     }
 
-    .project-card:hover .title-highlight {
-      color: var(--acento-morado-oscuro);
+    /* Palabras clave tecnológicas de los proyectos con color propio y aire en móvil */
+    .project-tech {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--acento-morado);
+      letter-spacing: 0.01em;
     }
 
     .cv-box {
@@ -391,10 +384,10 @@
 
       <hr class="divisor-sutil" />
 
-      <!-- Bloque 3: Contacto en círculos compactos -->
-      <section aria-label="Contacto">
-        <p class="section-kicker text-start mb-2">Contáctame</p>
-        <div class="d-flex flex-wrap justify-content-start gap-3">
+      <!-- Bloque 3: Contacto centrado con círculos un poco más grandes -->
+      <section class="text-center" aria-label="Contacto">
+        <p class="section-kicker mb-3">Contáctame</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
           <a
             class="social-circle social-whatsapp"
             href="https://wa.me/584124102110?text=Hola%20Frederick,%20vi%20tu%20portafolio%20digital."
@@ -417,13 +410,8 @@
             aria-label="LinkedIn"
             title="LinkedIn"
           >
-            <!-- Cuadro redondeado que encierra el logo "in" -->
-            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                fill-rule="evenodd"
-                d="M5.4 3.5h13.2A1.9 1.9 0 0 1 20.5 5.4v13.2a1.9 1.9 0 0 1-1.9 1.9H5.4a1.9 1.9 0 0 1-1.9-1.9V5.4a1.9 1.9 0 0 1 1.9-1.9zm2.5 4.2a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zM6.72 11.4h2.36v6.5H6.72v-6.5zm3.88 0h2.26v.89h.03c.32-.6 1.09-1.09 2.23-1.09 2.39 0 2.83 1.5 2.83 3.45v3.25h-2.36v-2.88c0-.69-.01-1.58-1-1.58-1.01 0-1.16.75-1.16 1.53v2.93h-2.35v-6.5z"
-              />
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
             </svg>
           </a>
 
@@ -457,17 +445,17 @@
 
       <hr class="divisor-sutil" />
 
-      <!-- Bloque 4: Sección visible de Proyectos con palabras clave resaltadas -->
+      <!-- Bloque 4: Sección visible de Proyectos -->
       <section class="mb-3" aria-label="Proyectos">
         <p class="section-kicker text-start mb-2">Proyectos</p>
 
         <div class="d-grid gap-2">
           <article class="project-card">
-            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
-              <h2 class="h6 fw-bold mb-0 project-title">Dev<span class="title-highlight">Cursos</span></h2>
-              <span class="small text-muted">Python · Django · Bootstrap · SQLite</span>
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
+              <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
+              <span class="project-tech">Python · Django · Bootstrap · SQLite</span>
             </div>
-            <p class="small text-secondary mb-2">
+            <p class="small text-secondary mb-3">
               Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y clases en vivo.
             </p>
             <div class="d-flex flex-wrap gap-2">
@@ -496,9 +484,9 @@
           </article>
 
           <article class="project-card">
-            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
-              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en <span class="title-highlight">Python y SQLite</span></h2>
-              <span class="small text-muted">Python · SQLite · Interfaces</span>
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
+              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
+              <span class="project-tech">Python · SQLite · Interfaces</span>
             </div>
             <p class="small text-secondary mb-0">
               Desarrollo de aplicaciones de escritorio y utilidades con bases de datos relacionales, consultas, validaciones y automatización de procesos académicos y operativos.
@@ -596,6 +584,9 @@
         ticking = true;
       }
     }, { passive: true });
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
