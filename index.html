@@ -11,6 +11,7 @@
       --bg-morado-profundo: #10081d;
       --acento-morado: #6d28d9;
       --acento-morado-hover: #5b21b6;
+      --acento-morado-oscuro: #4c1d95;
       --acento-morado-claro: #a78bfa;
       --scroll-y: 0px;
     }
@@ -28,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* Degradado morado base */
     .bg-morado-base {
       position: fixed;
       inset: 0;
@@ -39,7 +39,6 @@
         linear-gradient(165deg, #241342 0%, var(--bg-morado-oscuro) 55%, var(--bg-morado-profundo) 100%);
     }
 
-    /* Patrón tecnológico sutil en blanco transparente que se desplaza con el scroll */
     .bg-patron-tech {
       position: fixed;
       inset: -25%;
@@ -58,7 +57,9 @@
     @media (prefers-reduced-motion: reduce) {
       .bg-patron-tech,
       .panel-animado,
-      .social-box {
+      .social-box,
+      .cv-toggle-btn,
+      .project-card {
         transition: none !important;
         transform: none !important;
       }
@@ -119,7 +120,7 @@
     .divisor-sutil {
       border: 0;
       border-top: 1px solid #ece9f6;
-      margin: 1.35rem 0;
+      margin: 1.25rem 0;
     }
 
     .section-kicker {
@@ -130,7 +131,6 @@
       color: #6b7280;
     }
 
-    /* Cápsulas: solo borde y letras moraditas, interior claro */
     .stack-pill {
       font-size: 0.78rem;
       font-weight: 600;
@@ -138,14 +138,14 @@
       background-color: #faf8ff;
       border: 1px solid rgba(109, 40, 217, 0.45);
       border-radius: 999px;
-      padding: 0.25rem 0.7rem;
+      padding: 0.24rem 0.68rem;
     }
 
     .social-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.95rem 0.5rem;
+      padding: 0.9rem 0.5rem;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
       text-decoration: none;
@@ -156,8 +156,8 @@
     }
 
     .icon-svg {
-      width: 1.55rem;
-      height: 1.55rem;
+      width: 1.65rem;
+      height: 1.65rem;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -169,7 +169,6 @@
       flex-shrink: 0;
     }
 
-    /* Colores oficiales unificados para los 4 íconos */
     .social-whatsapp { color: #25d366; }
     .social-linkedin { color: #0a66c2; }
     .social-github   { color: #181717; }
@@ -211,14 +210,72 @@
       transform: translateY(-2px);
     }
 
-    .accordion-button:not(.collapsed) {
-      background-color: #f3e8ff;
-      color: #4c1d95;
-      box-shadow: none;
+    .project-card {
+      border: 1px solid #e9e4f7;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      background-color: #fcfbff;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .accordion-button:focus {
-      box-shadow: 0 0 0 0.2rem rgba(109, 40, 217, 0.2);
+    .project-card:hover,
+    .project-card:focus-within {
+      background-color: #f5f3ff;
+      border-color: var(--acento-morado-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.10);
+    }
+
+    .project-title {
+      color: #1f2937;
+      transition: color 0.16s ease;
+    }
+
+    .project-card:hover .project-title {
+      color: var(--acento-morado-oscuro);
+    }
+
+    .cv-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .cv-toggle-btn {
+      width: 100%;
+      border: 0;
+      background-color: #f9fafb;
+      color: #1f2937;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cv-toggle-btn:hover,
+    .cv-toggle-btn:focus-visible,
+    .cv-toggle-btn[aria-expanded="true"] {
+      background-color: #f3e8ff;
+      color: var(--acento-morado-oscuro);
+    }
+
+    .cv-toggle-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .chevron-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .cv-toggle-btn[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
     }
 
     .panel-animado {
@@ -253,6 +310,7 @@
     .btn-morado-outline {
       color: var(--acento-morado);
       border-color: var(--acento-morado);
+      background-color: #ffffff;
     }
 
     .btn-morado-outline:hover,
@@ -264,7 +322,7 @@
 
     .cv-viewer {
       width: 100%;
-      height: 500px;
+      height: 460px;
       border: 1px solid #dee2e6;
       border-radius: 8px;
     }
@@ -276,7 +334,7 @@
 
   <main class="container px-3">
     <div class="portfolio-card p-4 p-sm-5">
-      <!-- Bloque 1: Identidad (Centrado) -->
+      <!-- Bloque 1: Identidad -->
       <header class="text-center">
         <div class="avatar-box">
           <img
@@ -293,11 +351,11 @@
 
       <hr class="divisor-sutil" />
 
-      <!-- Bloque 2: Qué sabes realizar y Stack (Alineado a la izquierda para lectura cómoda) -->
-      <section class="text-start" aria-label="Sobre mí y tecnologías">
+      <!-- Bloque 2: Perfil y Stack -->
+      <section class="text-start" aria-label="Perfil y capacidades">
         <p class="section-kicker mb-2">Perfil y capacidades</p>
         <p class="small text-secondary mb-3" style="line-height: 1.6;">
-          Enfocado en el desarrollo de software con <strong>Python</strong>, diseño de bases de datos relacionales con <strong>SQLite</strong>, aplicaciones web con <strong>Django</strong> y herramientas ligeras orientadas a optimizar procesos reales.
+          Enfocado en el desarrollo de software con <strong>Python</strong>, bases de datos relacionales con <strong>SQLite</strong>, aplicaciones web con <strong>Django</strong> y herramientas prácticas orientadas a resolver procesos reales.
         </p>
 
         <div class="d-flex flex-wrap justify-content-start gap-2">
@@ -313,7 +371,7 @@
       <hr class="divisor-sutil" />
 
       <!-- Bloque 3: Contacto -->
-      <section class="mb-4" aria-label="Contacto">
+      <section aria-label="Contacto">
         <p class="section-kicker text-start mb-2">Contáctame</p>
         <div class="row g-2 g-sm-3">
           <div class="col-6 col-sm-3">
@@ -326,7 +384,8 @@
               title="WhatsApp"
             >
               <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.07c-.25.7-1.43 1.34-1.98 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.38.8-.38h.58c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.22.58.35.07.12.07.72-.18 1.42z"/>
+                <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
+                <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
               </svg>
             </a>
           </div>
@@ -340,7 +399,7 @@
               title="LinkedIn"
             >
               <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V10.67H6.12V17.34H8.34ZM7.23 9.76C8 9.76 8.59 9.25 8.59 8.62S8 7.48 7.23 7.48 5.87 7.99 5.87 8.62 6.46 9.76 7.23 9.76ZM18.08 17.34V13.6C18.08 11.6 17.01 10.48 15.31 10.48C14.12 10.48 13.52 11.13 13.21 11.61V10.67H11.07C11.1 11.27 11.07 17.34 11.07 17.34H13.29V13.62C13.29 13.42 13.3 13.22 13.36 13.08C13.52 12.68 13.89 12.26 14.51 12.26C15.32 12.26 15.86 12.88 15.86 13.78V17.34H18.08Z"/>
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
               </svg>
             </a>
           </div>
@@ -354,7 +413,7 @@
               title="GitHub"
             >
               <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.475 2 2 6.475 2 12a9.99 9.99 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.02 10.02 0 0 0 22 12c0-5.525-4.475-10-10-10z"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
               </svg>
             </a>
           </div>
@@ -375,23 +434,77 @@
         </div>
       </section>
 
-      <!-- Bloque 4: Desplegables -->
-      <div class="accordion" id="portafolioAcordeon">
-        <div class="accordion-item mb-3 border rounded-3 overflow-hidden">
-          <h2 class="accordion-header">
-            <button
-              class="accordion-button collapsed fw-semibold"
-              type="button"
-              data-panel="#panelCurriculum"
-              aria-expanded="false"
-              aria-controls="panelCurriculum"
-            >
-              Currículum (CV)
-            </button>
-          </h2>
+      <hr class="divisor-sutil" />
+
+      <!-- Bloque 4: Sección visible de Proyectos -->
+      <section class="mb-3" aria-label="Proyectos">
+        <p class="section-kicker text-start mb-2">Proyectos</p>
+
+        <div class="d-grid gap-2">
+          <article class="project-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
+              <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
+              <span class="small text-muted">Python · Django · Bootstrap · SQLite</span>
+            </div>
+            <p class="small text-secondary mb-2">
+              Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y clases en vivo.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                href="https://devcursos.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-morado d-inline-flex align-items-center gap-1"
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Ver página en vivo
+              </a>
+              <a
+                href="https://github.com/fcolina2004/DevCursos-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-morado-outline"
+              >
+                Repositorio
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
+              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
+              <span class="small text-muted">Python · SQLite · Interfaces</span>
+            </div>
+            <p class="small text-secondary mb-0">
+              Desarrollo de aplicaciones de escritorio y utilidades con bases de datos relacionales, consultas, validaciones y automatización de procesos académicos y operativos.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Bloque 5: Currículum desplegable -->
+      <section aria-label="Currículum">
+        <div class="cv-box">
+          <button
+            id="btnCurriculum"
+            class="cv-toggle-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="panelCurriculum"
+          >
+            <span>Currículum (CV)</span>
+            <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
           <div id="panelCurriculum" class="panel-animado">
             <div class="panel-animado-interno">
-              <div class="accordion-body">
+              <div class="p-3 border-top">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                   <span class="small text-secondary">Resumen Curricular — Frederick Colina</span>
 
@@ -436,96 +549,21 @@
             </div>
           </div>
         </div>
-
-        <div class="accordion-item border rounded-3 overflow-hidden">
-          <h2 class="accordion-header">
-            <button
-              class="accordion-button collapsed fw-semibold"
-              type="button"
-              data-panel="#panelProyectos"
-              aria-expanded="false"
-              aria-controls="panelProyectos"
-            >
-              Proyectos
-            </button>
-          </h2>
-          <div id="panelProyectos" class="panel-animado">
-            <div class="panel-animado-interno">
-              <div class="accordion-body">
-                <div class="mb-3">
-                  <h3 class="h6 fw-bold mb-1">DevCursos</h3>
-                  <p class="small text-secondary mb-1">Python · Django · Bootstrap · SQLite</p>
-                  <p class="mb-2">Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y enlaces de clases en vivo.</p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <a
-                      href="https://devcursos.onrender.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-sm btn-morado d-inline-flex align-items-center gap-1"
-                    >
-                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        <polyline points="15 3 21 3 21 9"/>
-                        <line x1="10" y1="14" x2="21" y2="3"/>
-                      </svg>
-                      Ver página en vivo
-                    </a>
-                    <a
-                      href="https://github.com/fcolina2004/DevCursos-"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-sm btn-morado-outline d-inline-flex align-items-center gap-1"
-                    >
-                      Repositorio
-                    </a>
-                  </div>
-                </div>
-                <hr class="my-3" />
-                <div>
-                  <h3 class="h6 fw-bold mb-1">Sistemas y Proyectos en Python y SQLite</h3>
-                  <p class="mb-0">Desarrollo de herramientas y aplicaciones en Python con interfaces gráficas y bases de datos relacionales (consultas, validaciones y triggers).</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
     </div>
   </main>
 
   <script>
-    const botonesAcordeon = document.querySelectorAll("#portafolioAcordeon .accordion-button");
-    const panelesAcordeon = document.querySelectorAll("#portafolioAcordeon .panel-animado");
-    let secuenciaInteraccion = 0;
+    const btnCurriculum = document.getElementById("btnCurriculum");
+    const panelCurriculum = document.getElementById("panelCurriculum");
 
-    function establecerEstadoPanel(panel, boton, abrir) {
-      panel.classList.toggle("abierto", abrir);
-      if (boton) {
-        boton.classList.toggle("collapsed", !abrir);
-        boton.setAttribute("aria-expanded", abrir ? "true" : "false");
-      }
-    }
-
-    botonesAcordeon.forEach((boton) => {
-      boton.addEventListener("click", () => {
-        secuenciaInteraccion += 1;
-        const turnoActual = secuenciaInteraccion;
-        const selectorPanel = boton.getAttribute("data-panel");
-        const panelObjetivo = document.querySelector(selectorPanel);
-        if (!panelObjetivo) return;
-
-        const abrirObjetivo = !panelObjetivo.classList.contains("abierto");
-
-        requestAnimationFrame(() => {
-          if (turnoActual !== secuenciaInteraccion) return;
-
-          panelesAcordeon.forEach((panel) => {
-            const botonRelacionado = document.querySelector(`#portafolioAcordeon [data-panel="#${panel.id}"]`);
-            establecerEstadoPanel(panel, botonRelacionado, panel === panelObjetivo && abrirObjetivo);
-          });
-        });
+    if (btnCurriculum && panelCurriculum) {
+      btnCurriculum.addEventListener("click", () => {
+        const estaAbierto = panelCurriculum.classList.contains("abierto");
+        panelCurriculum.classList.toggle("abierto", !estaAbierto);
+        btnCurriculum.setAttribute("aria-expanded", !estaAbierto ? "true" : "false");
       });
-    });
+    }
 
     let ticking = false;
     window.addEventListener("scroll", () => {
