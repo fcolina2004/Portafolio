@@ -59,7 +59,7 @@
     @media (prefers-reduced-motion: reduce) {
       .bg-patron-tech,
       .panel-animado,
-      .social-box,
+      .social-circle,
       .cv-toggle-btn,
       .project-card {
         transition: none !important;
@@ -144,23 +144,31 @@
       padding: 0.24rem 0.68rem;
     }
 
-    .social-box {
-      display: flex;
+    /* Botones redondos compactos de contacto */
+    .social-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.9rem 0.5rem;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
       text-decoration: none;
-      color: #1f2937;
+      border: 1px solid #e5e7eb;
       background-color: #f9fafb;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       -webkit-tap-highlight-color: transparent;
     }
 
+    .social-circle:hover,
+    .social-circle:focus-visible,
+    .social-circle:active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
+    }
+
     .icon-svg {
-      width: 1.65rem;
-      height: 1.65rem;
+      width: 1.35rem;
+      height: 1.35rem;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -172,45 +180,46 @@
       flex-shrink: 0;
     }
 
+    /* WhatsApp */
     .social-whatsapp { color: #25d366; }
-    .social-linkedin { color: #0a66c2; }
-    .social-github   { color: #181717; }
-    .social-gmail    { color: #ea4335; }
-
     .social-whatsapp:hover,
     .social-whatsapp:focus-visible,
     .social-whatsapp:active {
       background-color: #25d366;
       border-color: #25d366;
       color: #ffffff;
-      transform: translateY(-2px);
     }
 
+    /* LinkedIn: cuadro redondeado azul que encierra el logo "in" */
+    .social-linkedin {
+      color: #0a66c2;
+    }
     .social-linkedin:hover,
     .social-linkedin:focus-visible,
     .social-linkedin:active {
       background-color: #0a66c2;
       border-color: #0a66c2;
       color: #ffffff;
-      transform: translateY(-2px);
     }
 
+    /* GitHub */
+    .social-github { color: #181717; }
     .social-github:hover,
     .social-github:focus-visible,
     .social-github:active {
       background-color: #181717;
       border-color: #181717;
       color: #ffffff;
-      transform: translateY(-2px);
     }
 
+    /* Gmail */
+    .social-gmail { color: #ea4335; }
     .social-gmail:hover,
     .social-gmail:focus-visible,
     .social-gmail:active {
       background-color: #ea4335;
       border-color: #ea4335;
       color: #ffffff;
-      transform: translateY(-2px);
     }
 
     .project-card {
@@ -234,7 +243,16 @@
       transition: color 0.16s ease;
     }
 
+    .title-highlight {
+      color: var(--acento-morado);
+      transition: color 0.16s ease;
+    }
+
     .project-card:hover .project-title {
+      color: #111827;
+    }
+
+    .project-card:hover .title-highlight {
       color: var(--acento-morado-oscuro);
     }
 
@@ -373,80 +391,80 @@
 
       <hr class="divisor-sutil" />
 
-      <!-- Bloque 3: Contacto -->
+      <!-- Bloque 3: Contacto en círculos compactos -->
       <section aria-label="Contacto">
         <p class="section-kicker text-start mb-2">Contáctame</p>
-        <div class="row g-2 g-sm-3">
-          <div class="col-6 col-sm-3">
-            <a
-              class="social-box social-whatsapp"
-              href="https://wa.me/584124102110?text=Hola%20Frederick,%20vi%20tu%20portafolio%20digital."
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              title="WhatsApp"
-            >
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
-                <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="col-6 col-sm-3">
-            <a
-              class="social-box social-linkedin"
-              href="https://www.linkedin.com/in/frederick-colina-6586323b6/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="col-6 col-sm-3">
-            <a
-              class="social-box social-github"
-              href="https://github.com/fcolina2004"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.55-1.113-4.55-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
-              </svg>
-            </a>
-          </div>
-          <div class="col-6 col-sm-3">
-            <a
-              class="social-box social-gmail"
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Correo electrónico"
-              title="Enviar correo por Gmail"
-            >
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
-              </svg>
-            </a>
-          </div>
+        <div class="d-flex flex-wrap justify-content-start gap-3">
+          <a
+            class="social-circle social-whatsapp"
+            href="https://wa.me/584124102110?text=Hola%20Frederick,%20vi%20tu%20portafolio%20digital."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
+              <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
+            </svg>
+          </a>
+
+          <a
+            class="social-circle social-linkedin"
+            href="https://www.linkedin.com/in/frederick-colina-6586323b6/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <!-- Cuadro redondeado que encierra el logo "in" -->
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="currentColor"
+                fill-rule="evenodd"
+                d="M5.4 3.5h13.2A1.9 1.9 0 0 1 20.5 5.4v13.2a1.9 1.9 0 0 1-1.9 1.9H5.4a1.9 1.9 0 0 1-1.9-1.9V5.4a1.9 1.9 0 0 1 1.9-1.9zm2.5 4.2a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7zM6.72 11.4h2.36v6.5H6.72v-6.5zm3.88 0h2.26v.89h.03c.32-.6 1.09-1.09 2.23-1.09 2.39 0 2.83 1.5 2.83 3.45v3.25h-2.36v-2.88c0-.69-.01-1.58-1-1.58-1.01 0-1.16.75-1.16 1.53v2.93h-2.35v-6.5z"
+              />
+            </svg>
+          </a>
+
+          <a
+            class="social-circle social-github"
+            href="https://github.com/fcolina2004"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.55-1.113-4.55-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+          </a>
+
+          <a
+            class="social-circle social-gmail"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Correo electrónico"
+            title="Enviar correo por Gmail"
+          >
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
+            </svg>
+          </a>
         </div>
       </section>
 
       <hr class="divisor-sutil" />
 
-      <!-- Bloque 4: Sección visible de Proyectos -->
+      <!-- Bloque 4: Sección visible de Proyectos con palabras clave resaltadas -->
       <section class="mb-3" aria-label="Proyectos">
         <p class="section-kicker text-start mb-2">Proyectos</p>
 
         <div class="d-grid gap-2">
           <article class="project-card">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
-              <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
+              <h2 class="h6 fw-bold mb-0 project-title">Dev<span class="title-highlight">Cursos</span></h2>
               <span class="small text-muted">Python · Django · Bootstrap · SQLite</span>
             </div>
             <p class="small text-secondary mb-2">
@@ -479,7 +497,7 @@
 
           <article class="project-card">
             <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-1 mb-1">
-              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
+              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en <span class="title-highlight">Python y SQLite</span></h2>
               <span class="small text-muted">Python · SQLite · Interfaces</span>
             </div>
             <p class="small text-secondary mb-0">
