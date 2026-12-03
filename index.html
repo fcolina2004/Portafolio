@@ -105,19 +105,25 @@
       font-size: 0.76rem;
       font-weight: 600;
       color: #5b21b6;
-      background-color: #f9f7ff;
+      background-color: #faf8ff;
       border: 1px solid rgba(109, 40, 217, 0.45);
-      padding: 0.25rem 0.7rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
     }
 
     .rol-morado {
       color: var(--acento-morado);
     }
 
+    .divisor-sutil {
+      border: 0;
+      border-top: 1px solid #ece9f6;
+      margin: 1.35rem 0;
+    }
+
     .section-kicker {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -132,7 +138,7 @@
       background-color: #faf8ff;
       border: 1px solid rgba(109, 40, 217, 0.45);
       border-radius: 999px;
-      padding: 0.25rem 0.68rem;
+      padding: 0.25rem 0.7rem;
     }
 
     .social-box {
@@ -163,10 +169,11 @@
       flex-shrink: 0;
     }
 
+    /* Colores oficiales unificados para los 4 íconos */
     .social-whatsapp { color: #25d366; }
     .social-linkedin { color: #0a66c2; }
     .social-github   { color: #181717; }
-    .gmail-m-path    { fill: url(#gmailMGrad); }
+    .social-gmail    { color: #ea4335; }
 
     .social-whatsapp:hover,
     .social-whatsapp:focus-visible,
@@ -198,15 +205,10 @@
     .social-gmail:hover,
     .social-gmail:focus-visible,
     .social-gmail:active {
-      background: linear-gradient(115deg, #f46b9a 0%, #ff4d3b 32%, #ff9d1c 66%, #18a957 84%, #1e88e5 100%);
-      border-color: transparent;
+      background-color: #ea4335;
+      border-color: #ea4335;
+      color: #ffffff;
       transform: translateY(-2px);
-    }
-
-    .social-gmail:hover .gmail-m-path,
-    .social-gmail:focus-visible .gmail-m-path,
-    .social-gmail:active .gmail-m-path {
-      fill: #ffffff;
     }
 
     .accordion-button:not(.collapsed) {
@@ -274,7 +276,8 @@
 
   <main class="container px-3">
     <div class="portfolio-card p-4 p-sm-5">
-      <header class="text-center mb-4">
+      <!-- Bloque 1: Identidad (Centrado) -->
+      <header class="text-center">
         <div class="avatar-box">
           <img
             src="foto.jpg"
@@ -285,12 +288,19 @@
         <span class="badge-disponible">Disponible para oportunidades Trainee</span>
         <h1 class="h2 fw-bold mb-1">Frederick Colina</h1>
         <p class="rol-morado fw-semibold mb-1">Programador Trainee</p>
-        <p class="small text-muted mb-2">Maracaibo, Estado Zulia · Estudiante de TSU en Informática (UNIR)</p>
-        <p class="small text-secondary mx-auto mb-3" style="max-width: 540px;">
-          Enfocado en desarrollo con Python, bases de datos relacionales con SQLite, aplicaciones web con Django y herramientas prácticas orientadas a resolver procesos reales.
+        <p class="small text-muted mb-0">Maracaibo, Estado Zulia · Estudiante de TSU en Informática (UNIR)</p>
+      </header>
+
+      <hr class="divisor-sutil" />
+
+      <!-- Bloque 2: Qué sabes realizar y Stack (Alineado a la izquierda para lectura cómoda) -->
+      <section class="text-start" aria-label="Sobre mí y tecnologías">
+        <p class="section-kicker mb-2">Perfil y capacidades</p>
+        <p class="small text-secondary mb-3" style="line-height: 1.6;">
+          Enfocado en el desarrollo de software con <strong>Python</strong>, diseño de bases de datos relacionales con <strong>SQLite</strong>, aplicaciones web con <strong>Django</strong> y herramientas ligeras orientadas a optimizar procesos reales.
         </p>
 
-        <div class="d-flex flex-wrap justify-content-center gap-1.5">
+        <div class="d-flex flex-wrap justify-content-start gap-2">
           <span class="stack-pill">Python</span>
           <span class="stack-pill">SQLite</span>
           <span class="stack-pill">Django</span>
@@ -298,10 +308,13 @@
           <span class="stack-pill">Bootstrap</span>
           <span class="stack-pill">Git / GitHub</span>
         </div>
-      </header>
+      </section>
 
+      <hr class="divisor-sutil" />
+
+      <!-- Bloque 3: Contacto -->
       <section class="mb-4" aria-label="Contacto">
-        <p class="section-kicker text-center mb-2">Contáctame</p>
+        <p class="section-kicker text-start mb-2">Contáctame</p>
         <div class="row g-2 g-sm-3">
           <div class="col-6 col-sm-3">
             <a
@@ -354,26 +367,15 @@
               aria-label="Correo electrónico"
               title="Enviar correo por Gmail"
             >
-              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <defs>
-                  <linearGradient id="gmailMGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#f46b9a" />
-                    <stop offset="32%" stop-color="#ff4d3b" />
-                    <stop offset="66%" stop-color="#ff9d1c" />
-                    <stop offset="84%" stop-color="#18a957" />
-                    <stop offset="100%" stop-color="#1e88e5" />
-                  </linearGradient>
-                </defs>
-                <path
-                  class="gmail-m-path"
-                  d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z"
-                />
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
               </svg>
             </a>
           </div>
         </div>
       </section>
 
+      <!-- Bloque 4: Desplegables -->
       <div class="accordion" id="portafolioAcordeon">
         <div class="accordion-item mb-3 border rounded-3 overflow-hidden">
           <h2 class="accordion-header">
