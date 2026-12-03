@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg-morado-oscuro: #1a0f2e;
-      --bg-morado-profundo: #0e071a;
+      --bg-morado-profundo: #10081d;
       --acento-morado: #6d28d9;
       --acento-morado-hover: #5b21b6;
       --acento-morado-oscuro: #4c1d95;
@@ -36,26 +36,28 @@
       z-index: -2;
       pointer-events: none;
       background:
-        radial-gradient(circle at 75% 22%, rgba(139, 92, 246, 0.24), transparent 46%),
-        radial-gradient(circle at 25% 75%, rgba(91, 33, 182, 0.30), transparent 52%),
-        linear-gradient(165deg, #21113d 0%, var(--bg-morado-oscuro) 55%, var(--bg-morado-profundo) 100%);
+        radial-gradient(circle at 22% 18%, rgba(124, 58, 237, 0.30), transparent 48%),
+        linear-gradient(165deg, #241342 0%, var(--bg-morado-oscuro) 55%, var(--bg-morado-profundo) 100%);
     }
 
-    /* Patrón de circuitos (PCB) en tonos morados que se mueve al hacer scroll */
-    .bg-patron-pcb {
+    /* Patrón tecnológico sutil en blanco transparente que se mueve al hacer scroll */
+    .bg-patron-tech {
       position: fixed;
       inset: -25%;
       z-index: -1;
       pointer-events: none;
       will-change: transform;
-      opacity: 0.42;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%238b5cf6' stroke-opacity='0.34' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 0v54l28 28h56'/%3E%3Cpath d='M92 0v34l22 22h48l24-24V0'/%3E%3Cpath d='M0 112h46l26 26v48l-26 26H0'/%3E%3Cpath d='M132 96h52l32 32v72l-24 24h-46'/%3E%3Cpath d='M88 168h44l20 20v52'/%3E%3Cpath d='M240 68h-36l-22 22'/%3E%3C/g%3E%3Cg fill='%23a78bfa' fill-opacity='0.45'%3E%3Ccircle cx='108' cy='82' r='3.5'/%3E%3Ccircle cx='186' cy='32' r='3.5'/%3E%3Ccircle cx='46' cy='212' r='3.5'/%3E%3Ccircle cx='132' cy='96' r='3.5'/%3E%3Ccircle cx='192' cy='224' r='3.5'/%3E%3Crect x='201' y='64.5' width='7' height='7' rx='1'/%3E%3C/g%3E%3Cg stroke='%23c4b5fd' stroke-opacity='0.78' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M114 56h48l16-16'/%3E%3Cpath d='M184 96l32 32v44'/%3E%3C/g%3E%3Ccircle cx='162' cy='56' r='3.5' fill='%23ede9fe' fill-opacity='0.9'/%3E%3Ccircle cx='216' cy='172' r='3.5' fill='%23ede9fe' fill-opacity='0.9'/%3E%3C/svg%3E");
-      background-size: 240px 240px;
+      opacity: 0.065;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+        radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.9) 1.5px, transparent 0);
+      background-size: 36px 36px, 36px 36px, 36px 36px;
       transform: translate3d(0, calc(var(--scroll-y) * -0.18), 0);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bg-patron-pcb,
+      .bg-patron-tech,
       .panel-animado,
       .social-box,
       .cv-toggle-btn,
@@ -131,6 +133,7 @@
       color: #6b7280;
     }
 
+    /* Cápsulas: solo borde y letras moraditas, interior claro */
     .stack-pill {
       font-size: 0.78rem;
       font-weight: 600;
@@ -156,8 +159,8 @@
     }
 
     .icon-svg {
-      width: 1.7rem;
-      height: 1.7rem;
+      width: 1.65rem;
+      height: 1.65rem;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -169,8 +172,11 @@
       flex-shrink: 0;
     }
 
-    /* WhatsApp: círculo verde oficial */
     .social-whatsapp { color: #25d366; }
+    .social-linkedin { color: #0a66c2; }
+    .social-github   { color: #181717; }
+    .social-gmail    { color: #ea4335; }
+
     .social-whatsapp:hover,
     .social-whatsapp:focus-visible,
     .social-whatsapp:active {
@@ -180,8 +186,6 @@
       transform: translateY(-2px);
     }
 
-    /* LinkedIn: cuadro azul oficial con "in" recortado */
-    .social-linkedin { color: #0a66c2; }
     .social-linkedin:hover,
     .social-linkedin:focus-visible,
     .social-linkedin:active {
@@ -191,8 +195,6 @@
       transform: translateY(-2px);
     }
 
-    /* GitHub */
-    .social-github { color: #181717; }
     .social-github:hover,
     .social-github:focus-visible,
     .social-github:active {
@@ -202,8 +204,6 @@
       transform: translateY(-2px);
     }
 
-    /* Gmail */
-    .social-gmail { color: #ea4335; }
     .social-gmail:hover,
     .social-gmail:focus-visible,
     .social-gmail:active {
@@ -333,7 +333,7 @@
 </head>
 <body>
   <div class="bg-morado-base" aria-hidden="true"></div>
-  <div class="bg-patron-pcb" aria-hidden="true"></div>
+  <div class="bg-patron-tech" aria-hidden="true"></div>
 
   <main class="container px-3">
     <div class="portfolio-card p-4 p-sm-5">
@@ -386,13 +386,9 @@
               aria-label="WhatsApp"
               title="WhatsApp"
             >
-              <!-- Círculo verde con bocina/teléfono en el centro -->
-              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" fill="currentColor" />
-                <path
-                  fill="#ffffff"
-                  d="M16.55 14.12c-.23-.11-1.36-.67-1.57-.75-.21-.08-.37-.11-.52.11-.16.22-.6.75-.74.9-.14.15-.27.17-.5.06-.23-.11-.97-.36-1.84-1.14-.68-.61-1.14-1.36-1.28-1.59-.13-.23-.01-.35.1-.46.1-.1.23-.27.35-.41.11-.14.15-.23.23-.39.08-.15.04-.29-.02-.4-.06-.11-.52-1.26-.72-1.72-.19-.45-.38-.39-.52-.4h-.45c-.15 0-.4.06-.61.29-.21.23-.81.79-.81 1.94s.84 2.25.95 2.4c.11.15 1.64 2.51 3.98 3.52.56.24.99.38 1.33.49.56.18 1.07.15 1.47.09.45-.07 1.36-.56 1.55-1.1.19-.54.19-1 .13-1.1-.05-.1-.21-.15-.44-.26z"
-                />
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
+                <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
               </svg>
             </a>
           </div>
@@ -405,13 +401,8 @@
               aria-label="LinkedIn"
               title="LinkedIn"
             >
-              <!-- Cuadrado redondeado con "in" recortado en el centro -->
-              <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="currentColor"
-                  fill-rule="evenodd"
-                  d="M5.2 3h13.6A2.2 2.2 0 0 1 21 5.2v13.6a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 18.8V5.2A2.2 2.2 0 0 1 5.2 3zm2.62 4.1a1.38 1.38 0 1 0 0 2.76 1.38 1.38 0 0 0 0-2.76zM6.58 11.05h2.44v6.75H6.58v-6.75zm4.02 0h2.34v.92h.03c.33-.62 1.12-1.12 2.3-1.12 2.46 0 2.91 1.54 2.91 3.55v3.4h-2.43v-3.01c0-.72-.01-1.64-1.05-1.64-1.05 0-1.21.78-1.21 1.59v3.06h-2.43v-6.75z"
-                />
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
               </svg>
             </a>
           </div>
