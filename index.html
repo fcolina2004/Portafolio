@@ -399,6 +399,7 @@
       align-items: center;
       justify-content: space-between;
       text-align: left;
+      cursor: pointer;
       transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
 
@@ -418,6 +419,7 @@
       height: 1.1rem;
       transition: transform 0.22s ease;
       flex-shrink: 0;
+      pointer-events: none;
     }
 
     .cv-toggle-btn[aria-expanded="true"] .chevron-icon {
@@ -773,13 +775,19 @@
     const btnCurriculum = document.getElementById("btnCurriculum");
     const panelCurriculum = document.getElementById("panelCurriculum");
 
-    if (btnCurriculum && panelCurriculum) {
-      btnCurriculum.addEventListener("click", () => {
-        const estaAbierto = panelCurriculum.classList.contains("abierto");
-        panelCurriculum.classList.toggle("abierto", !estaAbierto);
-        btnCurriculum.setAttribute("aria-expanded", !estaAbierto ? "true" : "false");
-      });
+    function alternarCurriculum() {
+      if (!btnCurriculum || !panelCurriculum) return;
+      const estaAbierto = panelCurriculum.classList.contains("abierto");
+      panelCurriculum.classList.toggle("abierto", !estaAbierto);
+      btnCurriculum.setAttribute("aria-expanded", !estaAbierto ? "true" : "false");
     }
+
+    document.addEventListener("click", (e) => {
+      if (btnCurriculum && btnCurriculum.contains(e.target)) {
+        e.preventDefault();
+        alternarCurriculum();
+      }
+    });
 
     const btnFabContacto = document.getElementById("btnFabContacto");
     const menuFabContacto = document.getElementById("menuFabContacto");
@@ -810,9 +818,6 @@
         ticking = true;
       }
     }, { passive: true });
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
