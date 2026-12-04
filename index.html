@@ -76,29 +76,59 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
+    /* Contenedor del avatar con línea morada sutil solo en el lado derecho */
     .avatar-box {
-      width: 104px;
-      height: 104px;
+      position: relative;
+      width: 108px;
+      height: 108px;
       margin: 0 auto 0.9rem;
       border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--acento-morado), var(--acento-morado-claro));
-      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .avatar-box img {
+    .avatar-box::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg 25deg,
+        rgba(167, 139, 250, 0.55) 55deg,
+        var(--acento-morado) 95deg,
+        rgba(167, 139, 250, 0.45) 135deg,
+        transparent 165deg 360deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #f3e8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 54% 22%;
+      transform: scale(1.04);
       border-radius: 50%;
-      background-color: #f3e8ff;
+      display: block;
     }
 
     .avatar-fallback {
-      color: #ffffff;
+      color: var(--acento-morado);
       font-weight: 700;
       font-size: 1.5rem;
     }
@@ -351,11 +381,13 @@
       <!-- Bloque 1: Identidad -->
       <header class="text-center">
         <div class="avatar-box">
-          <img
-            src="foto.png"
-            alt="Foto de perfil de Frederick Colina"
-            onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend', '<span class="avatar-fallback">FC</span>');"
-          />
+          <div class="avatar-inner">
+            <img
+              src="foto.png"
+              alt=""
+              onerror="this.remove(); this.parentElement.insertAdjacentHTML('beforeend', '<span class="avatar-fallback">FC</span>');"
+            />
+          </div>
         </div>
         <span class="badge-disponible">Disponible para oportunidades Trainee</span>
         <h1 class="h2 fw-bold mb-1">Frederick Colina</h1>
