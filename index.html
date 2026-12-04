@@ -525,7 +525,7 @@
         </a>
 
         <a
-          class="social-circle social-gmail"
+          class="social-circle social-gmail js-correo-contacto"
           href="https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital"
           target="_blank"
           rel="noopener noreferrer"
@@ -757,12 +757,10 @@
       </a>
 
       <a
-        class="social-circle social-gmail"
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital"
-        target="_blank"
-        rel="noopener noreferrer"
+        class="social-circle social-gmail js-correo-contacto"
+        href="mailto:contrato2004@gmail.com?subject=Contacto%20desde%20Portafolio%20Digital"
         aria-label="Correo electrónico"
-        title="Enviar correo por Gmail"
+        title="Enviar correo"
       >
         <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
@@ -807,6 +805,27 @@
         }
       });
     }
+
+    function sincronizarEnlaceCorreo() {
+      const esMovil = window.matchMedia("(max-width: 991.98px)").matches;
+      const hrefCorreo = esMovil
+        ? "mailto:contrato2004@gmail.com?subject=Contacto%20desde%20Portafolio%20Digital"
+        : "https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital";
+
+      document.querySelectorAll(".js-correo-contacto").forEach((enlace) => {
+        enlace.setAttribute("href", hrefCorreo);
+        if (esMovil) {
+          enlace.removeAttribute("target");
+          enlace.removeAttribute("rel");
+        } else {
+          enlace.setAttribute("target", "_blank");
+          enlace.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    }
+
+    sincronizarEnlaceCorreo();
+    window.addEventListener("resize", sincronizarEnlaceCorreo, { passive: true });
 
     let ticking = false;
     window.addEventListener("scroll", () => {
