@@ -62,6 +62,18 @@
       transform: translate3d(0, calc(var(--scroll-y) * -0.18), 0);
     }
 
+    @keyframes pulse-disponible {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .bg-patron-tech,
       .panel-animado,
@@ -69,28 +81,33 @@
       .fab-trigger,
       .fab-menu,
       .cv-toggle-btn,
-      .project-card {
+      .project-card,
+      .status-dot {
         transition: none !important;
         transform: none !important;
+        animation: none !important;
       }
     }
 
-    /* Contenedor general para centrar tarjeta y colocar contactos fuera a la derecha en PC */
+    /* Contenedor general para centrar islas y colocar contactos fuera a la derecha en PC */
     .portfolio-shell {
       position: relative;
       max-width: 720px;
       margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
     }
 
-    .portfolio-card {
+    .portfolio-island {
       width: 100%;
       border: 1px solid rgba(167, 139, 250, 0.28);
       border-radius: 18px;
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.98);
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
-    /* Círculos de contacto independientes fuera de la tarjeta en PC */
+    /* Círculos de contacto independientes fuera de las islas en PC (glassmorphism) */
     .dock-contacto-pc {
       display: none;
     }
@@ -101,10 +118,18 @@
         top: 6.5rem;
         float: right;
         margin-right: -4.75rem;
+        margin-bottom: -14rem;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 0.85rem;
+        padding: 0.65rem;
+        border-radius: 999px;
+        background: rgba(36, 19, 66, 0.52);
+        border: 1px solid rgba(167, 139, 250, 0.26);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
         z-index: 10;
       }
     }
@@ -132,7 +157,9 @@
       height: 56px;
       border-radius: 50%;
       border: 1px solid rgba(167, 139, 250, 0.45);
-      background: linear-gradient(135deg, var(--acento-morado), var(--acento-morado-oscuro));
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.92), rgba(76, 29, 149, 0.94));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -149,7 +176,7 @@
     }
 
     .fab-trigger[aria-expanded="true"] {
-      background: var(--acento-morado-oscuro);
+      background: rgba(76, 29, 149, 0.96);
       transform: scale(0.96);
     }
 
@@ -165,11 +192,19 @@
       display: inline-block;
     }
 
+    /* Menú desplegable flotante en teléfono con glassmorphism */
     .fab-menu {
       display: flex;
       flex-direction: column-reverse;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
+      padding: 0.55rem;
+      border-radius: 999px;
+      background: rgba(26, 15, 46, 0.68);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px) scale(0.92);
@@ -185,10 +220,12 @@
     }
 
     .fab-movil .social-circle {
-      width: 48px;
-      height: 48px;
-      background-color: #ffffff;
-      border-color: #e5e7eb;
+      width: 46px;
+      height: 46px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
     }
 
@@ -223,15 +260,27 @@
     }
 
     .badge-disponible {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
       font-size: 0.76rem;
       font-weight: 600;
       color: #5b21b6;
-      background-color: #faf8ff;
-      border: 1px solid rgba(109, 40, 217, 0.45);
-      padding: 0.24rem 0.75rem;
+      background-color: rgba(109, 40, 217, 0.07);
+      border: 1px solid rgba(109, 40, 217, 0.32);
+      padding: 0.26rem 0.8rem;
       border-radius: 999px;
       margin-bottom: 0.55rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulse-disponible 2.2s infinite;
+      flex-shrink: 0;
     }
 
     .rol-morado {
@@ -265,29 +314,44 @@
       flex-shrink: 0;
     }
 
-    /* Cápsulas: solo borde y letras moraditas, interior claro */
+    /* Cápsulas: acabado translúcido moderno y lectura limpia */
     .stack-pill {
       font-size: 0.78rem;
       font-weight: 600;
       color: #5b21b6;
-      background-color: #faf8ff;
-      border: 1px solid rgba(109, 40, 217, 0.45);
+      background-color: rgba(109, 40, 217, 0.065);
+      border: 1px solid rgba(109, 40, 217, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       border-radius: 999px;
       padding: 0.24rem 0.68rem;
+      line-height: 1.35;
     }
 
-    /* Botones redondos de contacto */
+    @media (max-width: 575.98px) {
+      .stack-gap-mobile {
+        gap: 0.4rem !important;
+      }
+
+      .stack-pill {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.52rem;
+      }
+    }
+
+    /* Botones redondos de contacto con efecto cristal ligero */
     .social-circle {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background-color: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
       transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
       -webkit-tap-highlight-color: transparent;
     }
@@ -296,12 +360,12 @@
     .social-circle:focus-visible,
     .social-circle:active {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
     }
 
     .icon-svg {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 1.45rem;
+      height: 1.45rem;
       display: inline-block;
       flex-shrink: 0;
     }
@@ -482,7 +546,7 @@
 
   <main class="container px-3">
     <div class="portfolio-shell">
-      <!-- Círculos de contacto independientes fuera de la tarjeta a la derecha en PC -->
+      <!-- Círculos de contacto independientes fuera de las islas a la derecha en PC -->
       <aside class="dock-contacto-pc" aria-label="Enlaces de contacto rápidos">
         <a
           class="social-circle social-whatsapp"
@@ -538,13 +602,16 @@
         </a>
       </aside>
 
-      <article class="portfolio-card p-4 p-sm-5">
-        <!-- 1. Encabezado compacto -->
+      <!-- ISLA 1: Identidad, Perfil, Stack principal y Currículum (CV) -->
+      <article class="portfolio-island p-4 p-sm-5">
         <header class="text-center">
           <div class="avatar-wrap">
             <img class="avatar-img" src="foto.png" alt="Frederick Colina" />
           </div>
-          <span class="badge-disponible">Disponible para oportunidades Trainee</span>
+          <span class="badge-disponible">
+            <span class="status-dot" aria-hidden="true"></span>
+            Disponible para oportunidades Trainee
+          </span>
           <h1 class="h2 fw-bold mb-1">Frederick Colina</h1>
           <p class="rol-morado fw-semibold mb-1">Programador Trainee</p>
           <p class="small text-muted mb-0">Maracaibo, Estado Zulia · Estudiante de TSU en Informática (UNIR)</p>
@@ -552,7 +619,6 @@
 
         <hr class="divisor-sutil" />
 
-        <!-- 2. Perfil breve -->
         <section class="text-start mb-3" aria-label="Perfil">
           <p class="section-kicker mb-1">Perfil</p>
           <p class="small text-secondary mb-0" style="line-height: 1.6;">
@@ -562,62 +628,9 @@
 
         <hr class="divisor-sutil" />
 
-        <!-- 3. Proyectos (prioridad visual en Opción A) -->
-        <section class="mb-3" aria-label="Proyectos">
-          <p class="section-kicker text-start mb-2">Proyectos</p>
-
-          <div class="d-grid gap-2">
-            <article class="project-card">
-              <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
-                <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
-                <span class="project-tech">Python · Django · Bootstrap · SQLite</span>
-              </div>
-              <p class="small text-secondary mb-3">
-                Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y clases en vivo.
-              </p>
-              <div class="d-flex flex-wrap gap-2">
-                <a
-                  href="https://devcursos.onrender.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-sm btn-morado d-inline-flex align-items-center gap-1"
-                >
-                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                  </svg>
-                  Ver página en vivo
-                </a>
-                <a
-                  href="https://github.com/fcolina2004/DevCursos-"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-sm btn-morado-outline"
-                >
-                  Repositorio
-                </a>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
-                <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
-                <span class="project-tech">Python · SQLite · Interfaces</span>
-              </div>
-              <p class="small text-secondary mb-0">
-                Desarrollo de aplicaciones de escritorio y utilidades con bases de datos relacionales, consultas, validaciones y automatización de procesos académicos y operativos.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <hr class="divisor-sutil" />
-
-        <!-- 4. Stack principal -->
         <section class="text-start mb-3" aria-label="Stack tecnológico">
           <p class="section-kicker mb-2">Stack principal</p>
-          <div class="d-flex flex-wrap justify-content-start gap-2">
+          <div class="d-flex flex-wrap justify-content-start gap-2 stack-gap-mobile">
             <span class="stack-pill">Python</span>
             <span class="stack-pill">SQLite</span>
             <span class="stack-pill">Django</span>
@@ -627,7 +640,6 @@
           </div>
         </section>
 
-        <!-- 5. Currículum desplegable -->
         <section aria-label="Currículum">
           <div class="cv-box">
             <button
@@ -692,6 +704,56 @@
           </div>
         </section>
       </article>
+
+      <!-- ISLA 2: Proyectos -->
+      <section class="portfolio-island p-4 p-sm-5" aria-label="Proyectos">
+        <p class="section-kicker text-start mb-3">Proyectos</p>
+
+        <div class="d-grid gap-3">
+          <article class="project-card">
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
+              <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
+              <span class="project-tech">Python · Django · Bootstrap · SQLite</span>
+            </div>
+            <p class="small text-secondary mb-3">
+              Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y clases en vivo.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                href="https://devcursos.onrender.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-morado d-inline-flex align-items-center gap-1"
+              >
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Ver página en vivo
+              </a>
+              <a
+                href="https://github.com/fcolina2004/DevCursos-"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-morado-outline"
+              >
+                Repositorio
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-baseline gap-1 mb-2">
+              <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
+              <span class="project-tech">Python · SQLite · Interfaces</span>
+            </div>
+            <p class="small text-secondary mb-0">
+              Desarrollo de aplicaciones de escritorio y utilidades con bases de datos relacionales, consultas, validaciones y automatización de procesos académicos y operativos.
+            </p>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -838,5 +900,7 @@
       }
     }, { passive: true });
   </script>
+</body>
+</html>
 </body>
 </html>
