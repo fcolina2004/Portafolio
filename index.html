@@ -2,8 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Portafolio digital de Frederick Colina, Programador Trainee enfocado en Python, SQLite, Django y desarrollo web." />
+  <meta property="og:title" content="Frederick Colina | Programador Trainee" />
+  <meta property="og:description" content="Portafolio digital con proyectos en Python, SQLite, Django y desarrollo web, además de resumen curricular." />
+  <meta property="og:type" content="website" />
   <title>Frederick Colina | Programador Trainee</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <style>
@@ -23,18 +26,23 @@
       box-sizing: border-box;
     }
 
+    html {
+      overflow-x: clip;
+    }
+
     body {
       position: relative;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       color: #1f2937;
       background-color: var(--bg-morado-profundo);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     @media (max-width: 991.98px) {
       body {
-        padding-bottom: 5.5rem;
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
       }
     }
 
@@ -93,6 +101,14 @@
       }
     }
 
+    /* Foco visible consistente por teclado */
+    a:focus-visible,
+    button:focus-visible,
+    .stack-pill:focus-visible {
+      outline: 2px solid var(--acento-morado-claro);
+      outline-offset: 2px;
+    }
+
     /* Contenedor general para centrar islas en 2 módulos separados */
     .portfolio-shell {
       position: relative;
@@ -110,6 +126,898 @@
       }
     }
 
+    .portfolio-island {
+      width: 100%;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.985);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Círculos de contacto independientes en escritorio real (puntero fino + hover) */
+    .dock-contacto-pc {
+      display: none;
+    }
+
+    @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+      .dock-contacto-pc {
+        position: fixed;
+        top: 6rem;
+        left: min(calc(50% + 320px + 0.9rem), calc(100vw - 4.25rem - env(safe-area-inset-right, 0px)));
+        width: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+        z-index: 20;
+      }
+    }
+
+    /* Botón flotante desplegable (FAB) en teléfono y en vista de escritorio táctil */
+    .fab-movil {
+      display: none;
+    }
+
+    @media (max-width: 991.98px), (min-width: 992px) and (pointer: coarse) {
+      .fab-movil {
+        position: fixed;
+        right: calc(1.15rem + env(safe-area-inset-right, 0px));
+        bottom: calc(1.15rem + env(safe-area-inset-bottom, 0px));
+        z-index: 40;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 0.65rem;
+      }
+    }
+
+    .fab-trigger {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      background: linear-gradient(135deg, rgba(109, 40, 217, 0.96), rgba(76, 29, 149, 0.99));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .fab-trigger:hover,
+    .fab-trigger:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.45);
+    }
+
+    .fab-trigger[aria-expanded="true"] {
+      background: rgba(76, 29, 149, 0.99);
+      transform: scale(0.96);
+    }
+
+    .fab-trigger .icon-close {
+      display: none;
+    }
+
+    .fab-trigger[aria-expanded="true"] .icon-chat {
+      display: none;
+    }
+
+    .fab-trigger[aria-expanded="true"] .icon-close {
+      display: inline-block;
+    }
+
+    /* Menú desplegable flotante */
+    .fab-menu {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem;
+      border-radius: 999px;
+      background: rgba(26, 15, 46, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s ease, visibility 0.2s ease;
+    }
+
+    .fab-menu.abierto {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-movil .social-circle {
+      width: 46px;
+      height: 46px;
+      background-color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Foto centrada en móvil y horizontal en PC con acento morado suave */
+    .avatar-wrap {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      margin: 0 auto 0.75rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .avatar-wrap {
+        width: 94px;
+        height: 94px;
+        margin: 0;
+      }
+    }
+
+    .avatar-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      pointer-events: none;
+      border: 2px solid transparent;
+      border-right-color: var(--acento-morado);
+      opacity: 0.75;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+      background-color: #f3e8ff;
+    }
+
+    .badge-disponible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #5b21b6;
+      background-color: rgba(109, 40, 217, 0.07);
+      border: 1px solid rgba(109, 40, 217, 0.32);
+      padding: 0.25rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: pulse-disponible 2.2s infinite;
+      flex-shrink: 0;
+    }
+
+    .rol-morado {
+      color: var(--acento-morado);
+    }
+
+    .divisor-sutil {
+      border: 0;
+      border-top: 1px solid #ece9f6;
+      margin: 1.05rem 0;
+    }
+
+    /* Bloque unificado de Perfil + Stack principal (sin línea divisoria entre ellos) */
+    .perfil-stack-bloque {
+      border: 1px solid rgba(109, 40, 217, 0.14);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      background: linear-gradient(180deg, rgba(109, 40, 217, 0.035) 0%, rgba(167, 139, 250, 0.05) 100%);
+      margin-bottom: 1rem;
+    }
+
+    /* Títulos de sección con acento morado sutil para dar carácter sin recargar */
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4c1d95;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 3px;
+      height: 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--acento-morado), var(--acento-morado-claro));
+      flex-shrink: 0;
+    }
+
+    /* Cápsulas: moradas en reposo y con borde prismático interactivo al pasar el cursor o tocar */
+    .stack-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #5b21b6;
+      background:
+        linear-gradient(#faf8ff, #faf8ff) padding-box,
+        linear-gradient(135deg, rgba(109, 40, 217, 0.35), rgba(167, 139, 250, 0.45)) border-box;
+      border: 1.5px solid transparent;
+      border-radius: 999px;
+      padding: 0.24rem 0.68rem;
+      line-height: 1.35;
+      cursor: default;
+      transition: transform 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .stack-pill:hover,
+    .stack-pill:focus-visible,
+    .stack-pill:active {
+      transform: translateY(-1.5px);
+      color: #3b0764;
+      background:
+        linear-gradient(135deg, #ffffff 0%, #f8f5ff 100%) padding-box,
+        linear-gradient(120deg, #7c3aed, #3b82f6, #ec4899, #06b6d4, #8b5cf6) border-box;
+      box-shadow:
+        0 4px 12px rgba(124, 58, 237, 0.18),
+        0 0 0 2px rgba(167, 139, 250, 0.14);
+    }
+
+    @media (max-width: 575.98px) {
+      .perfil-stack-bloque {
+        padding: 0.85rem 0.9rem;
+      }
+
+      .stack-gap-mobile {
+        gap: 0.4rem !important;
+      }
+
+      .stack-pill {
+        font-size: 0.72rem;
+        padding: 0.2rem 0.52rem;
+      }
+    }
+
+    /* Botones redondos de contacto */
+    .social-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .social-circle:hover,
+    .social-circle:focus-visible,
+    .social-circle:active {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .icon-svg {
+      width: 1.45rem;
+      height: 1.45rem;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .icon-sm {
+      width: 1rem;
+      height: 1rem;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .social-whatsapp { color: #1f9d55; }
+    .social-whatsapp:hover,
+    .social-whatsapp:focus-visible,
+    .social-whatsapp:active {
+      background-color: #25d366;
+      border-color: #25d366;
+      color: #ffffff;
+    }
+
+    .social-linkedin { color: #0a66c2; }
+    .social-linkedin:hover,
+    .social-linkedin:focus-visible,
+    .social-linkedin:active {
+      background-color: #0a66c2;
+      border-color: #0a66c2;
+      color: #ffffff;
+    }
+
+    .social-github { color: #181717; }
+    .social-github:hover,
+    .social-github:focus-visible,
+    .social-github:active {
+      background-color: #181717;
+      border-color: #181717;
+      color: #ffffff;
+    }
+
+    .social-gmail { color: #d93025; }
+    .social-gmail:hover,
+    .social-gmail:focus-visible,
+    .social-gmail:active {
+      background-color: #ea4335;
+      border-color: #ea4335;
+      color: #ffffff;
+    }
+
+    .project-card {
+      border: 1px solid #e9e4f7;
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      background-color: #fcfbff;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      background-color: #f5f3ff;
+      border-color: var(--acento-morado-claro);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.10);
+    }
+
+    .project-title {
+      color: #1f2937;
+      transition: color 0.16s ease;
+    }
+
+    .project-card:hover .project-title {
+      color: var(--acento-morado-oscuro);
+    }
+
+    .project-tech {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--acento-morado);
+      letter-spacing: 0.01em;
+    }
+
+    /* Acordeón CV en blanco limpio con acentos morados suaves */
+    .cv-box {
+      border: 1px solid rgba(109, 40, 217, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .cv-toggle-btn {
+      width: 100%;
+      border: 0;
+      background-color: rgba(109, 40, 217, 0.06);
+      color: #4c1d95;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cv-toggle-btn:hover,
+    .cv-toggle-btn:focus-visible,
+    .cv-toggle-btn[aria-expanded="true"] {
+      background-color: rgba(109, 40, 217, 0.12);
+      color: var(--acento-morado-oscuro);
+    }
+
+    .cv-toggle-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .chevron-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .cv-toggle-btn[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .panel-animado {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.25s ease, opacity 0.2s ease;
+    }
+
+    .panel-animado.abierto {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .panel-animado-interno {
+      overflow: hidden;
+    }
+
+    .btn-morado {
+      background-color: var(--acento-morado);
+      border-color: var(--acento-morado);
+      color: #ffffff;
+    }
+
+    .btn-morado:hover,
+    .btn-morado:active,
+    .btn-morado:focus-visible {
+      background-color: var(--acento-morado-hover);
+      border-color: var(--acento-morado-hover);
+      color: #ffffff;
+    }
+
+    .btn-morado-outline {
+      color: var(--acento-morado);
+      border-color: var(--acento-morado);
+      background-color: #ffffff;
+    }
+
+    .btn-morado-outline:hover,
+    .btn-morado-outline:active,
+    .btn-morado-outline:focus-visible {
+      background-color: var(--acento-morado);
+      border-color: var(--acento-morado);
+      color: #ffffff;
+    }
+
+    /* Botón de descarga armonizado con las cápsulas del stack */
+    .btn-descarga-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5b21b6;
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 0.4rem 0.78rem;
+      background:
+        linear-gradient(#faf8ff, #faf8ff) padding-box,
+        linear-gradient(135deg, rgba(109, 40, 217, 0.38), rgba(167, 139, 250, 0.5)) border-box;
+      border: 1.5px solid transparent;
+      transition: transform 0.18s ease, color 0.18s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-descarga-pill:hover,
+    .btn-descarga-pill:focus-visible,
+    .btn-descarga-pill:active {
+      transform: translateY(-1px);
+      color: #3b0764;
+      background:
+        linear-gradient(135deg, #ffffff 0%, #f8f5ff 100%) padding-box,
+        linear-gradient(120deg, #7c3aed, #3b82f6, #ec4899, #06b6d4, #8b5cf6) border-box;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.16);
+    }
+
+    .cv-viewer {
+      width: 100%;
+      height: 430px;
+      border: 1px solid rgba(109, 40, 217, 0.18);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-morado-base" aria-hidden="true"></div>
+  <div class="bg-patron-tech" aria-hidden="true"></div>
+
+  <!-- Círculos de contacto independientes pegados cerca del borde derecho de la isla en PC -->
+  <aside class="dock-contacto-pc" aria-label="Enlaces de contacto rápidos">
+    <a
+      class="social-circle social-whatsapp"
+      href="https://wa.me/584124102110?text=Hola%20Frederick,%20vi%20tu%20portafolio%20digital."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      title="WhatsApp"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
+        <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
+      </svg>
+    </a>
+
+    <a
+      class="social-circle social-linkedin"
+      href="https://www.linkedin.com/in/frederick-colina-6586323b6/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="LinkedIn"
+      title="LinkedIn"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+      </svg>
+    </a>
+
+    <a
+      class="social-circle social-github"
+      href="https://github.com/fcolina2004"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+      title="GitHub"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.55-1.113-4.55-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+      </svg>
+    </a>
+
+    <a
+      class="social-circle social-gmail js-correo-contacto"
+      href="https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Correo electrónico"
+      title="Enviar correo por Gmail"
+    >
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
+      </svg>
+    </a>
+  </aside>
+
+  <main class="container px-3">
+    <div class="portfolio-shell">
+      <!-- ISLA 1: Identidad, Bloque unificado Perfil + Stack y Currículum (CV) -->
+      <article class="portfolio-island p-4 p-sm-4 p-md-5">
+        <header class="d-flex flex-column flex-md-row align-items-center text-center text-md-start gap-md-4">
+          <div class="avatar-wrap">
+            <img class="avatar-img" src="foto.png" alt="Frederick Colina" />
+          </div>
+          <div>
+            <span class="badge-disponible">
+              <span class="status-dot" aria-hidden="true"></span>
+              Disponible para oportunidades Trainee
+            </span>
+            <h1 class="h2 fw-bold mb-1">Frederick Colina</h1>
+            <p class="rol-morado fw-semibold mb-1">Programador Trainee</p>
+            <p class="small text-muted mb-0">Maracaibo, Estado Zulia · Estudiante de TSU en Informática (UNIR)</p>
+          </div>
+        </header>
+
+        <hr class="divisor-sutil" />
+
+        <!-- Bloque unificado Perfil + Stack principal -->
+        <div class="perfil-stack-bloque">
+          <section class="text-start mb-3" aria-label="Perfil">
+            <p class="section-kicker mb-1">Perfil</p>
+            <p class="small text-secondary mb-0" style="line-height: 1.6;">
+              Enfocado en el desarrollo de software con <strong>Python</strong>, bases de datos relacionales con <strong>SQLite</strong>, aplicaciones web con <strong>Django</strong> y herramientas prácticas orientadas a resolver procesos reales.
+            </p>
+          </section>
+
+          <section class="text-start" aria-label="Stack tecnológico">
+            <p class="section-kicker mb-2">Stack principal</p>
+            <div class="d-flex flex-wrap justify-content-start gap-2 stack-gap-mobile">
+              <span class="stack-pill" tabindex="0">Python</span>
+              <span class="stack-pill" tabindex="0">SQLite</span>
+              <span class="stack-pill" tabindex="0">Django</span>
+              <span class="stack-pill" tabindex="0">HTML5 / CSS3</span>
+              <span class="stack-pill" tabindex="0">Bootstrap</span>
+              <span class="stack-pill" tabindex="0">Git / GitHub</span>
+            </div>
+          </section>
+        </div>
+
+        <section aria-label="Currículum">
+          <div class="cv-box">
+            <button
+              id="btnCurriculum"
+              class="cv-toggle-btn"
+              type="button"
+              aria-expanded="false"
+              aria-controls="panelCurriculum"
+            >
+              <span>Currículum (CV)</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            <div id="panelCurriculum" class="panel-animado">
+              <div class="panel-animado-interno">
+                <div class="p-3 border-top" style="border-color: rgba(109, 40, 217, 0.14) !important;">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <span class="small fw-semibold" style="color: #4c1d95;">Resumen Curricular — PDF</span>
+
+                    <a
+                      href="Resumen Curricular - Frederick Colina.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-descarga-pill d-none d-md-inline-flex"
+                    >
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                      </svg>
+                      Abrir / Descargar PDF
+                    </a>
+
+                    <a
+                      href="Resumen Curricular - Frederick Colina.pdf"
+                      download="Resumen Curricular - Frederick Colina.pdf"
+                      class="btn-descarga-pill d-inline-flex d-md-none"
+                    >
+                      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                      </svg>
+                      Descargar PDF
+                    </a>
+                  </div>
+
+                  <p class="small text-secondary mb-3" style="line-height: 1.5;">
+                    Documento en formato PDF con el detalle académico, proyectos y enfoque práctico disponible para procesos Trainee.
+                  </p>
+
+                  <iframe
+                    id="visorPdfCv"
+                    class="cv-viewer d-none d-md-block"
+                    data-src="Resumen Curricular - Frederick Colina.pdf"
+                    title="Resumen Curricular - Frederick Colina">
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- ISLA 2: Proyectos (2 columnas en PC) -->
+      <section class="portfolio-island p-4 p-sm-4 p-md-5" aria-label="Proyectos">
+        <p class="section-kicker text-start mb-3">Proyectos</p>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <article class="project-card h-100 d-flex flex-column">
+              <div class="d-flex flex-column gap-1 mb-2">
+                <h2 class="h6 fw-bold mb-0 project-title">DevCursos</h2>
+                <span class="project-tech">Python · Django · Bootstrap · SQLite</span>
+              </div>
+              <p class="small text-secondary mb-3 flex-grow-1">
+                Plataforma web de cursos gratuitos con gestión de horarios, control de cupos, validación de cruce horario y aula virtual con guías, videos y clases en vivo.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a
+                  href="https://devcursos.onrender.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-morado d-inline-flex align-items-center gap-1"
+                >
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  Ver página en vivo
+                </a>
+                <a
+                  href="https://github.com/fcolina2004/DevCursos-"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-morado-outline"
+                >
+                  Repositorio
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <article class="project-card h-100 d-flex flex-column">
+              <div class="d-flex flex-column gap-1 mb-2">
+                <h2 class="h6 fw-bold mb-0 project-title">Sistemas y Herramientas en Python y SQLite</h2>
+                <span class="project-tech">Python · SQLite · Interfaces</span>
+              </div>
+              <p class="small text-secondary mb-0">
+                Desarrollo de aplicaciones de escritorio y utilidades con bases de datos relacionales, consultas, validaciones y automatización de procesos académicos y operativos.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Botón flotante desplegable de contacto -->
+  <div class="fab-movil" aria-label="Acceso rápido a contacto">
+    <button
+      id="btnFabContacto"
+      class="fab-trigger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menuFabContacto"
+      aria-label="Abrir opciones de contacto"
+      title="Contacto"
+    >
+      <svg class="icon-svg icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      </svg>
+      <svg class="icon-svg icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+
+    <div id="menuFabContacto" class="fab-menu">
+      <a
+        class="social-circle social-whatsapp"
+        href="https://wa.me/584124102110?text=Hola%20Frederick,%20vi%20tu%20portafolio%20digital."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        title="WhatsApp"
+      >
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M16.75 13.96c-.27-.13-1.58-.78-1.82-.87-.25-.09-.43-.13-.61.13-.18.27-.7.87-.86 1.05-.16.18-.32.2-.58.07-.27-.13-1.12-.41-2.14-1.32-.79-.7-1.33-1.57-1.48-1.84-.16-.27-.02-.41.12-.54.12-.12.27-.32.4-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.13.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.58-.65 1.8-1.27.22-.62.22-1.15.16-1.27-.07-.11-.25-.18-.52-.31z"/>
+          <path d="M12.01 2.01c-5.51 0-9.99 4.48-9.99 9.99 0 1.76.46 3.48 1.34 4.99L1.93 22l5.16-1.35c1.46.8 3.1 1.22 4.92 1.22 5.51 0 9.99-4.48 9.99-9.99s-4.48-9.87-9.99-9.87zm0 18.17c-1.64 0-3.25-.44-4.65-1.27l-.33-.2-3.06.8.82-2.98-.22-.34a8.26 8.26 0 0 1-1.27-4.4c0-4.58 3.72-8.3 8.3-8.3s8.3 3.72 8.3 8.3-3.72 8.29-8.29 8.29z"/>
+        </svg>
+      </a>
+
+      <a
+        class="social-circle social-linkedin"
+        href="https://www.linkedin.com/in/frederick-colina-6586323b6/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        title="LinkedIn"
+      >
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A1.99 1.99 0 1 0 5.24 7.48 1.99 1.99 0 0 0 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+        </svg>
+      </a>
+
+      <a
+        class="social-circle social-github"
+        href="https://github.com/fcolina2004"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+        title="GitHub"
+      >
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.55-1.113-4.55-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+        </svg>
+      </a>
+
+      <a
+        class="social-circle social-gmail js-correo-contacto"
+        href="mailto:contrato2004@gmail.com?subject=Contacto%20desde%20Portafolio%20Digital"
+        aria-label="Correo electrónico"
+        title="Enviar correo"
+      >
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M2.25 4.5C2.25 3.12 3.74 2.26 4.92 2.96L12 7.21L19.08 2.96C20.26 2.26 21.75 3.12 21.75 4.5V19.5C21.75 20.47 20.97 21.25 20 21.25H18.5C17.53 21.25 16.75 20.47 16.75 19.5V10.12L13.03 12.35C12.4 12.73 11.6 12.73 10.97 12.35L7.25 10.12V19.5C7.25 20.47 6.47 21.25 5.5 21.25H4C3.03 21.25 2.25 20.47 2.25 19.5V4.5Z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const btnCurriculum = document.getElementById("btnCurriculum");
+    const panelCurriculum = document.getElementById("panelCurriculum");
+    const visorPdfCv = document.getElementById("visorPdfCv");
+
+    function cargarPdfSiNecesario() {
+      if (!visorPdfCv || window.innerWidth < 768) return;
+      const srcActual = visorPdfCv.getAttribute("src");
+      const srcPendiente = visorPdfCv.getAttribute("data-src");
+      if (!srcActual && srcPendiente) {
+        visorPdfCv.setAttribute("src", srcPendiente);
+      }
+    }
+
+    function alternarCurriculum() {
+      if (!btnCurriculum || !panelCurriculum) return;
+      const estaAbierto = panelCurriculum.classList.contains("abierto");
+      const abrir = !estaAbierto;
+      if (abrir) {
+        cargarPdfSiNecesario();
+      }
+      panelCurriculum.classList.toggle("abierto", abrir);
+      btnCurriculum.setAttribute("aria-expanded", abrir ? "true" : "false");
+    }
+
+    if (btnCurriculum) {
+      btnCurriculum.addEventListener("click", (e) => {
+        e.preventDefault();
+        alternarCurriculum();
+      });
+    }
+
+    const btnFabContacto = document.getElementById("btnFabContacto");
+    const menuFabContacto = document.getElementById("menuFabContacto");
+
+    if (btnFabContacto && menuFabContacto) {
+      btnFabContacto.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const estaAbierto = menuFabContacto.classList.contains("abierto");
+        const abrir = !estaAbierto;
+        menuFabContacto.classList.toggle("abierto", abrir);
+        btnFabContacto.setAttribute("aria-expanded", abrir ? "true" : "false");
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!menuFabContacto.contains(e.target) && !btnFabContacto.contains(e.target)) {
+          menuFabContacto.classList.remove("abierto");
+          btnFabContacto.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menuFabContacto.classList.contains("abierto")) {
+          menuFabContacto.classList.remove("abierto");
+          btnFabContacto.setAttribute("aria-expanded", "false");
+          btnFabContacto.focus();
+        }
+      });
+    }
+
+    function sincronizarEnlaceCorreo() {
+      const esTactilOChico = window.matchMedia("(max-width: 991.98px), (pointer: coarse)").matches;
+      const hrefCorreo = esTactilOChico
+        ? "mailto:contrato2004@gmail.com?subject=Contacto%20desde%20Portafolio%20Digital"
+        : "https://mail.google.com/mail/?view=cm&fs=1&to=contrato2004@gmail.com&su=Contacto%20desde%20Portafolio%20Digital";
+
+      document.querySelectorAll(".js-correo-contacto").forEach((enlace) => {
+        enlace.setAttribute("href", hrefCorreo);
+        if (esTactilOChico) {
+          enlace.removeAttribute("target");
+          enlace.removeAttribute("rel");
+        } else {
+          enlace.setAttribute("target", "_blank");
+          enlace.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    }
+
+    sincronizarEnlaceCorreo();
+    window.addEventListener("resize", sincronizarEnlaceCorreo, { passive: true });
+
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          document.documentElement.style.setProperty("--scroll-y", `${window.scrollY}px`);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
     .portfolio-island {
       width: 100%;
       border: 1px solid rgba(167, 139, 250, 0.28);
